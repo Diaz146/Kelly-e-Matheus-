@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Search Engine do Amor ❤️</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #4285f4; /* Azul do Google */
+        }
+
+        .logo span:nth-child(1) { color: #ea4335; } /* Vermelho */
+        .logo span:nth-child(2) { color: #fbbc05; } /* Amarelo */
+        .logo span:nth-child(3) { color: #34a853; } /* Verde */
+
+        .search-box {
+            display: flex;
+            border: 1px solid #dadce0;
+            border-radius: 24px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+            background-color: white;
+            padding: 5px 10px;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+
+        .search-icon {
+            padding: 10px;
+            cursor: pointer;
+            color: #4285f4;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .results {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-title {
+            color: #1a0dab; /* Azul de link */
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 3px;
+        }
+
+        .result-url {
+            color: #006621; /* Verde da URL */
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .result-snippet {
+            color: #545454;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <span>M</span><span>a</span><span>t</span><span>h</span><span>e</span><span>u</span><span>s</span><span>G</span><span>o</span>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Pergunte sobre Matheus e Kelly..." onkeypress="if(event.keyCode == 13) performSearch()">
+            <span class="search-icon" onclick="performSearch()">🔍</span>
+        </div>
+
+        <div id="results" class="results">
+            </div>
+    </div>
+
+    <script>
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = ''; // Limpa resultados anteriores
+
+            let title = '';
+            let url = 'https://matheus.kelly.love';
+            let snippet = '';
+            let specialLink = null;
+
+            // --- PERGUNTAS PERSONALIZADAS ---
+            
+            // Pergunta 1: Quem é a mulher que o Matheus mais ama?
+            if (query.includes("mulher") && query.includes("matheus") && query.includes("ama")) {
+                title = "A resposta é um fato inegável e universal";
+                snippet = "Após uma análise profunda de todos os dados do universo e do coração do Matheus, a resposta é sempre a mesma: **A mulher que o Matheus mais ama no mundo é a Kelly!** Esse resultado é irrefutável e eterno. ❤";
+            } 
+            
+            // Pergunta 2: Qual é o presente que o Matheus vai dar? (Com link especial)
+            else if (query.includes("presente") && query.includes("matheus") && query.includes("dar") && query.includes("kelly")) {
+                title = "Encontrado Presente Surpresa para Kelly!";
+                snippet = "O sistema encontrou um presente especialíssimo, mas a informação é secreta! **Clique no link** para abrir a pista do presente. ;) (É surpresa!)";
+                specialLink = 'https://open.spotify.com/playlist/0v5YBcTuNzWRfU10sKXFjS?si=9z2Bat71R8mn6X_Gsxz21g&pi=fhyIgNL4T9CwE'; // Seu link especial
+            }
+            
+            // Pergunta 3: Quem é o casal mais bonito do mundo?
+            else if (query.includes("casal") && query.includes("mais") && query.includes("bonito")) {
+                title = "Resultado Científico: Casal Mais Belo do Planeta";
+                snippet = "O algoritmo de beleza cósmica processou a combinação de sorrisos, olhares e almas. O resultado é unânime: **Kelly e Matheus!** Nenhuma outra dupla chega perto. Vocês são perfeitos juntos. ✨";
+                url = 'https://kelly.matheus.lindos';
+            }
+            
+            // Pergunta 4: Qual a possibilidade de casar?
+            else if (query.includes("possibilidade") && query.includes("casar") && query.includes("kelly") && query.includes("matheus")) {
+                title = "Probabilidade de Casamento (Análise de Amor)";
+                snippet = "Cálculos matemáticos indicam que a probabilidade é de **99,99%**. O 0,01% restante é a chance de já estarem casados em outra dimensão. Preparem-se para o futuro! 💍";
+                url = 'https://futuro.casamento.garantido';
+            }
+
+            // Pergunta 5: O Matheus realmente ama a Kelly?
+            else if (query.includes("matheus") && query.includes("realmente") && query.includes("ama") && query.includes("kelly")) {
+                title = "Verificação de Sentimentos Profundos Concluída";
+                snippet = "SIM. A intensidade do amor de Matheus por Kelly é tão alta que causou um *overflow* no sistema. É um amor incondicional, honesto e eterno. Não há margem para dúvidas. ❤️";
+                url = 'https://amor.eterno.confirmado';
+            }
+
+            // Pergunta 6: Onde se conheceram? (Ajustado para distância)
+            else if (query.includes("onde") && query.includes("conheceram")) {
+                title = "História de amor: Onde Matheus e Kelly se conheceram";
+                snippet = "Os dados mostram que foi um encontro predestinado, mas especificamente, foi [**Em uma live de uma garota aleatoria, foi do nada. mas ali matheus notou que conheceu o amor da sua vida!**]. Onde quer que tenha sido, o importante é que a conexão de vocês é real.";
+            }
+
+            // Pergunta 7: Melhor qualidade da Kelly?
+            else if (query.includes("melhor") && query.includes("qualidade") && query.includes("kelly")) {
+                title = "Top 10 Melhores Qualidades da Kelly (segundo Matheus)";
+                snippet = "Nenhum sistema consegue listar todas, mas o TOP 3 são: 1. O sorriso dela; 2. O coração gentil; 3. A inteligência e o bom humor. O Matheus te ama! 🥰";
+            }
+            
+            // --- RESPOSTA PADRÃO PARA OUTRAS PERGUNTAS (CORRIGIDA) ---
+            else {
+                title = "Resultado não encontrado no Servidor do Amor";
+                snippet = "Ops! O banco de dados do amor ainda não foi atualizado com essa informação. Tente perguntar algo mais focado em Matheus e Kelly. Dica: Tente 'qual a data do primeiro 'eu te amo'?'";
+                url = 'https://tente.outra.vez';
+            }
+
+            // --- CRIANDO O ELEMENTO DE RESULTADO ---
+            const resultHtml = document.createElement('div');
+            resultHtml.classList.add('result-item');
+            
+            if (specialLink) {
+                // Se for o presente, usa o link especial
+                resultHtml.innerHTML = `
+                    <a href="${specialLink}" target="_blank" class="result-title">${title}</a>
+                    <div class="result-url">${url}</div>
+                    <div class="result-snippet">${snippet}</div>
+                `;
+            } else {
+                // Para respostas normais
+                resultHtml.innerHTML = `
+                    <div class="result-title">${title}</div>
+                    <div class="result-url">${url}</div>
+                    <div class="result-snippet">${snippet}</div>
+                `;
+            }
+
+            resultsDiv.appendChild(resultHtml);
+        }
+    </script>
+</body>
+</html>
